@@ -5,9 +5,9 @@
    ========================= */
 
 @theme {
-  --color-primary: #111827;
-  --color-accent: #2563eb;
-  --color-muted: #6b7280;
+  --color-primary: #000000;
+  --color-accent: #facc15;
+  --color-muted: #4b5563;
 
   --radius-default: 0.75rem;
 }
@@ -21,7 +21,7 @@ html {
 }
 
 body {
-  @apply bg-white text-gray-900 antialiased;
+  @apply bg-white text-primary antialiased;
 }
 
 .container {
@@ -33,12 +33,12 @@ body {
 }
 
 .btn-primary {
-  @apply bg-blue-600 text-white font-semibold px-6 py-3 rounded-xl 
-         hover:bg-blue-700 transition duration-300 
-         focus:outline-none focus:ring-2 focus:ring-blue-400;
+  @apply bg-accent text-black font-bold px-6 py-3 rounded-xl 
+         hover:bg-yellow-500 transition duration-300 
+         focus:outline-none focus:ring-2 focus:ring-yellow-300;
 }
 
 .btn-secondary {
-  @apply border border-gray-300 text-gray-800 font-medium px-6 py-3 rounded-xl
-         hover:bg-gray-100 transition duration-300;
+  @apply border-2 border-primary text-primary font-bold px-6 py-3 rounded-xl
+         hover:bg-primary hover:text-white transition duration-300;
 }

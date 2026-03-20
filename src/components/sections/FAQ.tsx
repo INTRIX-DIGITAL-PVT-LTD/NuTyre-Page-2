@@ -34,33 +34,45 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="py-24 bg-slate-50 border-y border-slate-200 scroll-mt-20"
+      className="py-24 bg-white border-y border-gray-100 scroll-mt-20"
     >
       <div className="container mx-auto px-4 max-w-4xl">
-        <h2 className="font-display text-3xl md:text-5xl font-black text-slate-900 mb-12">
-          Frequently Asked Questions
+        <h2 className="font-display text-3xl md:text-5xl font-black text-black mb-12 uppercase tracking-tight">
+          Frequently Asked <span className="text-yellow-500">Questions</span>
         </h2>
 
         <div className="flex flex-col gap-4">
           {faqs.map((faq, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden transition-all duration-300 hover:shadow-md"
+              className={cn(
+                "bg-white rounded-2xl transition-all duration-300 border-2",
+                openIndex === idx
+                  ? "border-yellow-500 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+                  : "border-black shadow-sm hover:shadow-md",
+              )}
             >
               <button
                 onClick={() => toggleFAQ(idx)}
-                className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-inset"
+                className="w-full flex items-center justify-between p-6 md:p-8 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-inset"
                 aria-expanded={openIndex === idx}
                 aria-controls={`faq-answer-${idx}`}
                 id={`faq-question-${idx}`}
               >
-                <span className="text-xl font-black text-slate-900 pr-8 group-hover:text-blue-700 transition-colors">
+                <span
+                  className={cn(
+                    "text-xl font-black pr-8 transition-colors uppercase tracking-tight",
+                    openIndex === idx
+                      ? "text-black"
+                      : "text-gray-900 group-hover:text-yellow-600",
+                  )}
+                >
                   {faq.q}
                 </span>
                 <ChevronDown
                   className={cn(
-                    "w-6 h-6 text-slate-400 transition-transform duration-300 shrink-0",
-                    openIndex === idx && "rotate-180 text-blue-600",
+                    "w-6 h-6 text-black transition-transform duration-300 shrink-0",
+                    openIndex === idx && "rotate-180",
                   )}
                 />
               </button>
@@ -76,7 +88,7 @@ export default function FAQ() {
                     : "grid-rows-[0fr] opacity-0 pb-0",
                 )}
               >
-                <div className="overflow-hidden text-slate-600 leading-relaxed text-lg italic md:not-italic">
+                <div className="overflow-hidden text-gray-700 leading-relaxed text-lg font-medium">
                   {faq.a}
                 </div>
               </div>
