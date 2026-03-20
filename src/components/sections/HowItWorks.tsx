@@ -4,7 +4,6 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 export default function HowItWorks() {
-  // Logic to track active state for progress line and card highlights
   const [activeIndex, setActiveIndex] = useState(0);
 
   const steps = [
@@ -17,25 +16,26 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="py-24 bg-slate-950 text-white scroll-mt-20 overflow-hidden"
+      className="py-24 bg-black text-white scroll-mt-20 overflow-hidden"
       aria-labelledby="how-it-works-heading"
     >
       <div className="container mx-auto px-4 max-w-6xl relative">
-        <h2 className="font-display text-3xl md:text-5xl font-black mb-20 text-center tracking-tight">
-          How It Works <br /> Simple and Stress-Free
+        <h2 className="font-display text-3xl md:text-5xl font-black mb-20 text-center tracking-tight uppercase">
+          How It Works <br />{" "}
+          <span className="text-yellow-500">Simple and Stress-Free</span>
         </h2>
 
         <div className="relative flex flex-col md:flex-row gap-8 items-start">
-          <div className="hidden md:block absolute top-16 left-0 right-0 h-0.5 bg-slate-800 z-0">
+          <div className="hidden md:block absolute top-16 left-0 right-0 h-1 bg-white/10 z-0">
             <div
-              className="h-full bg-blue-500 transition-all duration-700 ease-in-out shadow-[0_0_15px_rgba(59,130,246,0.6)]"
+              className="h-full bg-yellow-500 transition-all duration-700 ease-in-out shadow-[0_0_20px_rgba(250,204,21,0.6)]"
               style={{ width: `${(activeIndex / (steps.length - 1)) * 100}%` }}
             />
           </div>
 
-          <div className="md:hidden absolute left-12 top-0 bottom-0 w-0.5 bg-slate-800 z-0">
+          <div className="md:hidden absolute left-12 top-0 bottom-0 w-1 bg-white/10 z-0">
             <div
-              className="w-full bg-blue-500 transition-all duration-700 ease-in-out shadow-[0_0_15px_rgba(59,130,246,0.6)]"
+              className="w-full bg-yellow-500 transition-all duration-700 ease-in-out shadow-[0_0_20px_rgba(250,204,21,0.6)]"
               style={{ height: `${(activeIndex / (steps.length - 1)) * 100}%` }}
             />
           </div>
@@ -49,24 +49,24 @@ export default function HowItWorks() {
                 "relative z-10 flex-1 w-full group cursor-pointer transition-all duration-500",
                 activeIndex === idx
                   ? "scale-105"
-                  : "scale-100 opacity-80 md:opacity-100",
+                  : "scale-100 opacity-70 md:opacity-100",
               )}
             >
               <div
                 className={cn(
                   "p-8 rounded-[2rem] border transition-all duration-500 h-full flex flex-col items-start md:items-center text-left md:text-center gap-6",
-                  "backdrop-blur-xl bg-slate-900/40",
+                  "backdrop-blur-xl bg-white/5",
                   activeIndex === idx
-                    ? "border-blue-500 shadow-[0_20px_50px_-20px_rgba(59,130,246,0.3)] bg-slate-800/80"
-                    : "border-slate-800 hover:border-slate-700 bg-slate-900/20",
+                    ? "border-yellow-500 shadow-[0_20px_50px_-20px_rgba(250,204,21,0.2)] bg-white/10"
+                    : "border-white/10 hover:border-white/20 bg-transparent",
                 )}
               >
                 <div
                   className={cn(
                     "w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-black transition-all duration-700",
                     activeIndex === idx
-                      ? "bg-blue-600 text-white rotate-12 shadow-[0_0_25px_rgba(37,99,235,0.5)] scale-110"
-                      : "bg-slate-800 text-slate-500 group-hover:text-slate-300",
+                      ? "bg-yellow-500 text-black rotate-12 shadow-[0_0_30px_rgba(250,204,21,0.4)] scale-110"
+                      : "bg-white/10 text-gray-500 group-hover:text-gray-300",
                   )}
                 >
                   {idx + 1}
@@ -74,8 +74,8 @@ export default function HowItWorks() {
 
                 <p
                   className={cn(
-                    "text-xl font-bold leading-snug transition-colors duration-500",
-                    activeIndex === idx ? "text-white" : "text-slate-400",
+                    "text-xl font-black leading-snug transition-colors duration-500 uppercase tracking-tight",
+                    activeIndex === idx ? "text-white" : "text-gray-500",
                   )}
                 >
                   {step}
@@ -83,7 +83,7 @@ export default function HowItWorks() {
 
                 <div
                   className={cn(
-                    "absolute inset-0 rounded-[2rem] bg-gradient-to-br from-blue-600/5 to-transparent pointer-events-none transition-opacity duration-500",
+                    "absolute inset-0 rounded-[2rem] bg-gradient-to-br from-yellow-500/5 to-transparent pointer-events-none transition-opacity duration-500",
                     activeIndex === idx ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -92,7 +92,7 @@ export default function HowItWorks() {
           ))}
         </div>
 
-        <p className="text-center mt-20 text-2xl font-bold text-blue-400 italic animate-pulse">
+        <p className="text-center mt-20 text-2xl font-black text-yellow-500 italic animate-pulse uppercase tracking-tighter">
           Simple. Hassle-free. Done and dusted.
         </p>
       </div>
